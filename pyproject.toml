@@ -1,0 +1,37 @@
+[project]
+name = "scuti-emb-gemma2"
+description = "Multimodal embeddings with google/embeddinggemma-2 (text, image, audio, video) run in this process with sentence-transformers"
+version = "0.1.0"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.7",
+    "torchvision",  # the model's image and video processors need it
+    "transformers>=5.19",
+    "sentence-transformers>=6.1",
+    "huggingface-hub",
+    "pillow",
+    "av>=14",
+    "numpy",
+]
+
+[dependency-groups]
+dev = []
+
+# Torch from the CUDA 12.6 index on Linux and Windows (macOS uses PyPI).
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu126", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+torchvision = [{ index = "pytorch-cu126", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scuti_emb_gemma2"]
